@@ -1,0 +1,7 @@
+/.idea/
+*.egg
+*.egg-info/
+.idea/
+dist/
+build/
+/.venv/
