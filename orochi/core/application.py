@@ -1,3 +1,5 @@
+from orochi.http.request import Request
+from orochi.http.HttpResponse import HttpResponse
 
 
 class Application:
@@ -23,10 +25,10 @@ class Application:
                 if handler:
                     response = await handler(request)
                 else:
-                    response = Response(404, None, 'Not Found')
+                    response = HttpResponse(404, None, 'Not Found')
                 await response.send(send)
 
-    def register_controller(self, controllers: BaseController|list[BaseController]):
+    def register_controller(self, controllers):
         if isinstance(controllers, list):
             for controller in controllers:
                 for key, value in controller.__orochi_routes__.items():
